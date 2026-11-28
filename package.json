@@ -1,0 +1,11 @@
+{
+  "name": "tastybite-site",
+  "private": true,
+  "description": "TastyBite: recipe finder with fridge search, cook mode, meal planner and shopping list, powered by TheMealDB. Source lives in app/, the built site is served from the repository root by GitHub Pages.",
+  "scripts": {
+    "setup": "npm --prefix app install",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "preview": "npm --prefix app run preview"
+  }
+}

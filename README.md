@@ -1,79 +1,51 @@
-# 🍽️ TastyBite – Recipe Discovery Website
+# TastyBite — find it, plan it, cook it
 
-**TastyBite** is a modern, fully responsive recipe discovery web application designed to help users explore, search, and save delicious and healthy recipes. Built entirely with **HTML**, **CSS**, **Bootstrap**, **JavaScript**, and **jQuery** — it offers a clean UI, smooth animations, and interactive features like favorites, AI-powered suggestions, and login/register functionality using `localStorage`.
+![TastyBite home page](preview.webp)
 
----
+**Live:** https://albinademaj.github.io/TastyBite/
 
-## 🛠️ Technologies Used
+TastyBite is a cooking companion built on [TheMealDB](https://www.themealdb.com), a free database of real recipes with photos, ingredients, methods and videos. The first version was a multi-page jQuery site that listed search results. It has been rebuilt as a complete app that helps you decide what to cook, plan the week, shop for it and cook step by step.
 
-- **HTML5 & CSS3**
-- **Bootstrap 5**
-- **JavaScript & jQuery**
-- **Typed.js & AOS** for animations
-- **LocalStorage API**
-- **GitHub Pages** for deployment
+Your saved recipes, notes, plans and shopping list are stored in the browser (`localStorage`), so the app works on GitHub Pages with no account.
 
----
+## Features
 
-## ✨ Features
+- **Search with combined filters:** dish name, category, cuisine and main ingredient together. TheMealDB filters one thing per request, so each filter is fetched separately and the results are intersected. Filters live in the URL.
+- **"What's in my fridge?":** pick up to eight ingredients and get recipes ranked by how many of them they use, with an option to require all of them.
+- **Recipe page:**
+  - **Serving scaler** that reads real-world measures ("1 1/2 cups", "200g", "½ tsp", "2 cloves") and shows tidy kitchen fractions ("¾ cup" × 2 = "1 ½ cups").
+  - Ingredients you can tick off, with the missing ones going to the shopping list.
+  - Free-text instructions split into numbered steps you can mark as done.
+  - **One-tap timers** detected in the text ("simmer for 10–12 minutes"). They keep running in a dock with an alarm.
+  - Embedded video, personal rating, private notes, "I cooked this" history, print and share.
+- **Cook mode:** a full-screen, step-by-step view with large type, arrow-key navigation, an ingredient side panel, timers and the Screen Wake Lock API so the screen stays on.
+- **Meal planner:** a week of breakfast, lunch and dinner. Choose from saved, recent or searched recipes, or hit "Surprise me". Then **build the shopping list** for the whole week, scaled to the number of people.
+- **Shopping list:** grouped by supermarket aisle, tick items off, add your own, copy as text or print.
+- **Your own recipes:** write family recipes with a photo (resized in the browser), ingredients and steps. They work with search, cook mode, timers, the planner and the list.
+- **Kitchen tools:** cups ↔ grams per ingredient, °C ↔ °F with gas marks, ingredient swaps and tips.
+- API responses are cached for a day, the app shows loading skeletons, failures can be retried, and photos load in the right size for each place.
 
-- 🔍 **Search Recipes** – Search bar with smart redirects to recipe results  
-- 📹 **Video Carousel** – YouTube video integration for visual guidance  
-- ❤️ **Favorites Page** – Save recipes per logged-in user  
-- 👤 **Login/Register** – Simple auth using localStorage  
-- 🧠 **AI Quiz (Simulated)** – Fun quiz for personalized recipe suggestions  
-- 📱 **Fully Responsive** – Optimized for desktop, tablet, and mobile  
-- 🎨 **Modern UI** – Custom design with food emojis, falling effects, and animated text  
-- 📬 **Contact Form** – Simple contact form with success message  
+## Tech
 
----
+React 19 · Vite · Tailwind CSS · React Router (hash routing for GitHub Pages) · Framer Motion · Lucide icons · TheMealDB API · Web Audio, Wake Lock, Web Share and Clipboard APIs
 
-## 📁 Folder Structure
+## Project layout
 
-TastyBite/
-├── assets/
-│ └── img/
-│ ├── logo.png
-│ └── TastyBite.svg
-├── css/
-│ ├── about.css
-│ ├── contact.css
-│ ├── favorites.css
-│ ├── login.css
-│ ├── recipes.css
-│ ├── register.css
-│ ├── style.css
-│ └── style-2.css
-├── js/
-│ ├── favorites.js
-│ ├── login.js
-│ ├── recipes.js
-│ ├── register.js
-│ ├── script.js
-│ └── tips.js
-├── About.html
-├── contact.html
-├── favorites.html
-├── index.html
-├── login.html
-├── recipes.html
-├── register.html
-└── tips.html
+```
+app/              source code (Vite project)
+  src/lib/api.js      TheMealDB client with caching and normalising
+  src/lib/kitchen.js  measure parsing and scaling, steps, timers, aisles, conversions
+  src/store/          saved recipes, notes, plan, shopping list, own recipes
+  src/pages/          Home, Explore, Recipe (+ cook mode), Fridge, Planner, ShoppingList, Saved, Create, Tools
+assets/ index.html 404.html   built site, served by GitHub Pages
+```
 
----
+## Run it locally
 
-## 🌐 Live Preview
+```bash
+npm run setup     # install dependencies in app/
+npm run dev       # http://localhost:5173
+npm run build     # rebuild the site into the repository root
+```
 
-📎 **GitHub Pages Link:**  
-[https://albinademaj.github.io/TastyBite](https://albinademaj.github.io/TastyBite)
-
----
-
-## 👩‍💻 Developed by
-
-**Albina Demaj**  
-🎓 BSc in Computer Science (Software Design)  
-💡 Passionate about building beautiful and functional web apps  
-📌 Tech Stack: HTML, CSS, JavaScript, jQuery, Bootstrap, Tailwind, React, PHP, Laravel, MySQL
-
-
+Recipes, photos and videos © their creators via TheMealDB. Built by [Albina Demaj](https://github.com/AlbinaDemaj).
