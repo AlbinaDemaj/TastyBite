@@ -5,6 +5,7 @@ import { Heart, Search, Menu as MenuIcon, X, ShoppingBasket, CalendarDays, ChefH
 import { Button, Modal } from "./ui";
 import { useStore, useToast } from "../store/store";
 import { sized } from "../lib/api";
+import BrandMark from "./BrandMark";
 
 /* ---------- data loading ---------- */
 
@@ -169,7 +170,7 @@ const links = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2" aria-label="TastyBite — home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tomato text-white"><ChefHat size={20} /></span>
+      <BrandMark className="h-10 w-10" />
       <span className="font-display text-2xl">Tasty<span className="text-tomato">Bite</span></span>
     </Link>
   );
